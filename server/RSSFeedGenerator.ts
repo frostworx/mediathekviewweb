@@ -68,6 +68,7 @@ export class RSSFeedGenerator {
 
     const queryObj = {
       queries: queries,
+      notQueries: parsedQuery.notQueries,
       sortBy: urlQuery.sortBy ?? 'timestamp',
       sortOrder: urlQuery.sortOrder ?? 'desc',
       future,
@@ -138,6 +139,7 @@ export class RSSFeedGenerator {
     const topics: string[][] = [];
     const titles: string[][] = [];
     const descriptions: string[][] = [];
+    const notQueries: string[] = [];
     let generics: string[] = [];
     let duration_min: number | undefined = undefined;
     let duration_max: number | undefined = undefined;
@@ -145,7 +147,11 @@ export class RSSFeedGenerator {
     const splits = query.trim().toLowerCase().split(/\s+/).filter((s) => s.length > 0);
 
     for (const split of splits) {
-      if (split.startsWith('!')) {
+      if (split.startsWith('|') && split.length > 1) {
+        const terms = split.slice(1).split(/[,|]/).filter((p) => p.length > 0);
+        notQueries.push(...terms);
+      }
+      else if (split.startsWith('!')) {
         const parts = split.slice(1).split(',').filter((p) => p.length > 0);
         if (parts.length > 0) {
           channels.push(parts);
@@ -192,6 +198,7 @@ export class RSSFeedGenerator {
       titles,
       descriptions,
       generics,
+      notQueries,
       duration_min,
       duration_max,
     };

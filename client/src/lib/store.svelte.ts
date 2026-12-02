@@ -52,6 +52,7 @@ function createAppState() {
 
     const body = {
       queries,
+      notQueries: parsedQuery.notQueries,
       sortBy,
       sortOrder,
       future,
@@ -281,6 +282,7 @@ function parseQuery(query: string) {
   const topics: string[][] = [];
   const titles: string[][] = [];
   const descriptions: string[][] = [];
+  const notQueries: string[] = [];
   let generics: string[] = [];
   let duration_min: number | undefined = undefined;
   let duration_max: number | undefined = undefined;
@@ -288,33 +290,25 @@ function parseQuery(query: string) {
   const splits = query.trim().toLowerCase().split(/\s+/).filter((s) => s.length > 0);
 
   for (const split of splits) {
-    if (split.startsWith('!')) {
+    if (split.startsWith('|') && split.length > 1) {
+      const terms = split.slice(1).split(/[,|]/).filter((p) => p.length > 0);
+      notQueries.push(...terms);
+    }
+    else if (split.startsWith('!')) {
       const parts = split.slice(1).split(',').filter((p) => p.length > 0);
-
-      if (parts.length > 0) {
-        channels.push(parts);
-      }
+      if (parts.length > 0) channels.push(parts);
     }
     else if (split.startsWith('#')) {
       const parts = split.slice(1).split(',').filter((p) => p.length > 0);
-
-      if (parts.length > 0) {
-        topics.push(parts);
-      }
+      if (parts.length > 0) topics.push(parts);
     }
     else if (split.startsWith('+')) {
       const parts = split.slice(1).split(',').filter((p) => p.length > 0);
-
-      if (parts.length > 0) {
-        titles.push(parts);
-      }
+      if (parts.length > 0) titles.push(parts);
     }
     else if (split.startsWith('*')) {
       const parts = split.slice(1).split(',').filter((p) => p.length > 0);
-
-      if (parts.length > 0) {
-        descriptions.push(parts);
-      }
+      if (parts.length > 0) descriptions.push(parts);
     }
     else if (split.startsWith('>')) {
       const d_min = Number(split.slice(1));
@@ -329,7 +323,7 @@ function parseQuery(query: string) {
     }
   }
 
-  return { channels, topics, titles, descriptions, generics, duration_min, duration_max };
+  return { channels, topics, titles, descriptions, generics, notQueries, duration_min, duration_max };
 }
 
 export const appState = createAppState();

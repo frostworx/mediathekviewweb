@@ -30,6 +30,7 @@
           <tr><td><code>*</code></td><td>Beschreibung</td><td><code>*Berlin</code></td><td>Findet Inhalte mit „Berlin" in der Beschreibung.</td></tr>
           <tr><td><code>&gt;</code></td><td>Dauer (länger als)</td><td><code>&gt;80</code></td><td>Findet Inhalte, die länger als 80 Minuten sind.</td></tr>
           <tr><td><code>&lt;</code></td><td>Dauer (kürzer als)</td><td><code>&lt;10</code></td><td>Findet Inhalte, die kürzer als 10 Minuten sind.</td></tr>
+          <tr><td><code>|</code></td><td>Ausschluss (NOT)</td><td><code>|Sport,Wetter</code></td><td>Schließt Inhalte aus, die „Sport“ oder „Wetter“ enthalten.</td></tr>
           <tr><td>(keiner)</td><td>Allgemeine Suche</td><td><code>Nachrichten</code></td><td>Sucht in Thema und Titel.</td></tr>
         </tbody>
       </table>
@@ -57,6 +58,7 @@
         <li><code>!ard !wdr #tatort &gt;80</code> → Tatort-Folgen von ARD oder WDR, länger als 80 Minuten</li>
         <li><code>!zdfinfo #weltall #universum &gt;30</code> → Weltall-Dokumentationen auf ZDFinfo, länger als 30 Minuten</li>
         <li><code>!tagesschau24 &lt;10</code> → kurze Beiträge von Tagesschau24</li>
+        <li><code>#Tagesschau |Sport,Wetter</code> → Tagesschau-Beiträge ohne „Sport“ und ohne „Wetter“</li>
         <li><code>!ard !ndr #sturm,der,liebe #rote,rosen</code> → Inhalte zu „Sturm der Liebe" <em>und</em> „Rote Rosen" von ARD <em>oder</em> NDR</li>
       </ul>
 

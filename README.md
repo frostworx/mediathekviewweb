@@ -33,6 +33,7 @@ Für präzisere Ergebnisse kannst du spezielle Selektoren verwenden. Ein Selekto
 | `*`      | Beschreibung       | `*Berlin`     | Findet Inhalte mit "Berlin" in der Beschreibung.           |
 | `>`      | Dauer (länger als) | `>80`         | Findet Inhalte, die länger als 80 Minuten sind.            |
 | `<`      | Dauer (kürzer als) | `<10`         | Findet Inhalte, die kürzer als 10 Minuten sind.            |
+| `|`      | Ausschluss (NOT)   | `|Sport,Quiz` | Schließt Inhalte aus, die "Sport" oder "Quiz" enthalten.   |
 | (keiner) | Allgemeine Suche   | `Nachrichten` | Sucht standardmäßig nach "Nachrichten" in Thema und Titel. |
 
 ---
@@ -59,6 +60,14 @@ Um nach Inhalten zu suchen, die mehrere Wörter enthalten müssen, trenne diese 
 
 - **Beispiel:** `#Olympia,Tokio`
 - **Ergebnis:** Inhalte, die im Thema "Olympia" _und_ "Tokio" enthalten.
+
+**4. Begriffe ausschließen (NICHT-Suche)**
+
+Mit einem vorangestellten `|` schließt du Inhalte aus, deren Sender, Thema oder Titel den jeweiligen Begriff enthält. Mehrere Ausschlussbegriffe kannst du mit Komma ( `,` ) oder Pipe ( `|` ) trennen.
+
+- **Beispiel:** `#Tagesschau |Sport,Wetter`
+- **Ergebnis:** alle "Tagesschau"-Beiträge, die weder "Sport" noch "Wetter" enthalten.
+
 
 ---
 

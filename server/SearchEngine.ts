@@ -103,6 +103,7 @@ export class SearchEngine {
         query: {
           bool: {
             must: [],
+            must_not: [],
             filter: [],
           }
         },
@@ -131,6 +132,12 @@ export class SearchEngine {
           bool: { should: matches }
         });
       }
+    }
+
+    if (Array.isArray(query.notQueries) && query.notQueries.length > 0) {
+      opensearchQuery.body.query.bool.must_not = query.notQueries.map((term: string) =>
+        this.createMultiMatch(['channel', 'topic', 'title'], term, 'and')
+      );
     }
 
     if (query.duration_min != undefined || query.duration_max != undefined) {
