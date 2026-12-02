@@ -20,6 +20,7 @@ type Config = {
   },
   adsText: string,
   injectHtmlPath: string,
+  metubeUrl: string,
 }
 
 function hasEnv(variable: string): boolean {
@@ -91,4 +92,5 @@ export const config: Config = {
   },
   adsText: getEnvOrDefault('ADS_TEXT', ''),
   injectHtmlPath: getEnvOrDefault('INJECT_HTML_PATH', ''),
+  metubeUrl: getEnvOrDefault('METUBE_URL', ''),
 };

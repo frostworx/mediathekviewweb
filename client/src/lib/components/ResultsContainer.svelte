@@ -27,57 +27,71 @@
     return { total, start, end };
   });
 
-  const tableHeaders: {
-    label?: string;
-    sortKey?: SortBy;
-    sortType?: 'alpha' | 'numeric';
-    icon?: string;
-    colClass?: string;
-    divClass?: string;
-  }[] = [
-    {
-      label: 'Sender',
-      sortKey: 'channel',
-      sortType: 'alpha',
-      colClass: 'w-32',
-      divClass: 'rounded-l-md',
-    },
-    {
-      label: 'Thema',
-      sortKey: 'topic',
-      sortType: 'alpha',
-    },
-    {
-      label: 'Titel',
-      sortKey: 'title',
-      sortType: 'alpha',
-    },
-    {
-      icon: 'card-text',
-      colClass: 'w-12',
-    },
-    {
-      label: 'Datum',
-      sortKey: 'timestamp',
-      sortType: 'numeric',
-      colClass: 'w-28',
-    },
-    {
-      label: 'Zeit',
-      colClass: 'w-16',
-    },
-    {
-      label: 'Dauer',
-      sortKey: 'duration',
-      sortType: 'numeric',
-      colClass: 'w-20',
-    },
-    {
-      label: 'Abspielen',
-      colClass: 'w-48',
-      divClass: 'justify-center rounded-r-md',
-    },
-  ];
+  const tableHeaders = $derived.by(() => {
+    const base: {
+      label?: string;
+      sortKey?: SortBy;
+      sortType?: 'alpha' | 'numeric';
+      icon?: string;
+      colClass?: string;
+      divClass?: string;
+    }[] = [
+      {
+        label: 'Sender',
+        sortKey: 'channel',
+        sortType: 'alpha',
+        colClass: 'w-32',
+        divClass: 'rounded-l-md',
+      },
+      {
+        label: 'Thema',
+        sortKey: 'topic',
+        sortType: 'alpha',
+      },
+      {
+        label: 'Titel',
+        sortKey: 'title',
+        sortType: 'alpha',
+      },
+      {
+        icon: 'card-text',
+        colClass: 'w-12',
+      },
+      {
+        label: 'Datum',
+        sortKey: 'timestamp',
+        sortType: 'numeric',
+        colClass: 'w-28',
+      },
+      {
+        label: 'Zeit',
+        colClass: 'w-16',
+      },
+      {
+        label: 'Dauer',
+        sortKey: 'duration',
+        sortType: 'numeric',
+        colClass: 'w-20',
+      },
+      {
+        label: 'Abspielen',
+        colClass: 'w-48',
+        divClass: appState.metubeEnabled ? 'justify-center' : 'justify-center rounded-r-md',
+      },
+    ];
+
+    if (appState.metubeEnabled) {
+      base.push({
+        label: 'MeTube',
+        colClass: 'w-24',
+        divClass: 'justify-center rounded-r-md',
+      });
+    }
+
+    return base;
+  });
+
+
 </script>
 
 <div>

@@ -12,6 +12,7 @@ function createAppState() {
   let currentPage = $state(0);
   let itemsPerPage = $state(15);
   let viewMode = $state<'grid' | 'list'>('grid');
+  let metubeEnabled = $state(false);
 
   let loading = $state(false);
   let error = $state<string | null>(null);
@@ -166,6 +167,14 @@ function createAppState() {
     }
 
     parseStateFromUrl();
+
+    fetch('/api/metube')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.enabled) metubeEnabled = true;
+      })
+      .catch(() => {});
+
     window.addEventListener('hashchange', handleHashChange);
 
     const cleanup = $effect.root(() => {
@@ -225,6 +234,7 @@ function createAppState() {
     get itemsPerPage() { return itemsPerPage; },
     set itemsPerPage(value) { itemsPerPage = value; },
     get viewMode() { return viewMode; },
+    get metubeEnabled() { return metubeEnabled; },
 
     get loading() { return loading; },
     get error() { return error; },

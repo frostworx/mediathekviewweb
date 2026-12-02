@@ -173,6 +173,10 @@ import { VALKEY_KEYS } from './keys';
     }
   });
 
+  app.get('/api/metube', (_req, res) => {
+    res.json({ enabled: Boolean(config.metubeUrl) });
+  });
+
   app.post('/api/entries', async (req, res) => {
     res.header('Access-Control-Allow-Origin', '*');
 
@@ -278,6 +282,45 @@ import { VALKEY_KEYS } from './keys';
       });
     }
   }
+
+  app.post('/api/metube', async (req, res) => {
+    if (!config.metubeUrl) {
+      res.status(500).json({ error: 'METUBE_URL ist nicht konfiguriert' });
+      return;
+    }
+
+    const { url, title, topic, channel } = req.body ?? {};
+    if (!url || typeof url !== 'string') {
+      res.status(400).json({ error: 'Video-URL fehlt' });
+      return;
+    }
+
+    const cleanName = [channel, topic, title]
+      .filter(Boolean)
+      .join(' - ')
+      .replace(/[/\\?%*:|"<>]/g, '-')
+      .trim();
+
+    try {
+      const targetUrl = `${config.metubeUrl.replace(/\/$/, '')}/add`;
+      await got.post(targetUrl, {
+        json: {
+          url,
+          quality: 'best',
+          format: 'any',
+          ...(cleanName ? { custom_name_prefix: cleanName } : {}),
+        },
+        timeout: { request: 10000 }
+      });
+
+      res.status(200).json({ status: 'ok' });
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : 'Unbekannter Fehler';
+      console.error('MeTube error:', msg);
+      res.status(502).json({ error: `MeTube nicht erreichbar: ${msg}` });
+    }
+  });
+
 
   const httpServer = app.listen(config.webserverPort, () => {
     console.log('server listening on *:' + config.webserverPort);

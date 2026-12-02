@@ -5,6 +5,7 @@
   import Drawer from './Drawer.svelte';
   import Icon from './Icon.svelte';
   import VideoActions from './VideoActions.svelte';
+  import { appState } from '$lib/store.svelte';
 
   let { entry, onPlayVideo, isDetailsOpen, onToggleDetails } = $props<{
     entry: ResultEntry;
@@ -37,9 +38,34 @@
       <VideoActions {entry} {onPlayVideo} view="table-inline" />
     </div>
   </td>
+{#if appState.metubeEnabled}
+<td class="p-2 text-center">
+  <button
+    type="button"
+    class="inline-flex items-center justify-center text-[0.85rem] font-bold rounded px-2.5 py-1 -my-1.5 cursor-pointer transition-colors
+      {metubeStatus === 'success' ? 'bg-green-600 text-white' : metubeStatus === 'error' ? 'bg-red-600 text-white' : 'bg-gray-200 text-gray-700 hover:text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:hover:text-white'}"
+    title="In bester Qualität an MeTube senden"
+    onclick={sendToMeTube}
+    disabled={metubeStatus === 'sending'}>
+    {#if metubeStatus === 'sending'}
+      ...
+    {:else if metubeStatus === 'success'}
+      <Icon icon="check-lg" />
+    {:else if metubeStatus === 'error'}
+      <Icon icon="x-lg" />
+    {:else}
+      <Icon icon="download" />
+    {/if}
+  </button>
+</td>
+{/if}
 </tr>
 <tr class="group result-details-row">
-  <td colspan="8" class="p-0 align-top">
+  <td colspan={appState.metubeEnabled ? 9 : 8} class="p-0 align-top">
+
+</tr>
+<tr class="group result-details-row">
+  <td colspan="9" class="p-0 align-top">
     <Drawer isOpen={isDetailsOpen}>
       {#snippet children()}
         <div class="p-4">

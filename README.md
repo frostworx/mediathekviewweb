@@ -155,3 +155,9 @@ Um diese Streams dennoch herunterzuladen, empfehlen wir den Desktop-Client [**Me
 - **Svelte**: Reaktives Frontend-Framework zum Erstellen der Benutzeroberfläche.
 - **Tailwind CSS**: Ein CSS-Framework für modernes und responsives Design.
 - **Video.js**: Ein erweiterbarer HTML5-Videoplayer.
+
+### Optionale MeTube-Integration
+
+Für Selfhosting-Instanzen kann optional eine laufende [MeTube](https://github.com)-Instanz angebunden werden, um Beiträge mit einem Klick in bester verfügbarer Qualität auf den eigenen Server herunterzuladen.
+
+Dazu muss beim Start des Servers lediglich die Umgebungsvariable `METUBE_URL` gesetzt werden (z. B. `METUBE_URL=http://localhost:8081`). Ist die Variable nicht gesetzt, bleibt die MeTube-Spalte in der Oberfläche ausgeblendet.
