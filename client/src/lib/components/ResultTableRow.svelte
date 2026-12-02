@@ -18,6 +18,62 @@
       onToggleDetails(entry.id);
     }
   }
+
+  let metubeStatus = $state<'idle' | 'sending' | 'success' | 'error'>('idle');
+
+  async function sendToMeTube(event: MouseEvent) {
+    event.stopPropagation();
+    const url = entry.url_video_hd || entry.url_video || entry.url_video_low;
+    if (!url || metubeStatus === 'sending') return;
+
+    metubeStatus = 'sending';
+    try {
+      const res = await fetch('/api/metube', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          url,
+          channel: entry.channel,
+          topic: entry.topic,
+          title: entry.title,
+        }),
+      });
+      if (!res.ok) throw new Error();
+      metubeStatus = 'success';
+    } catch {
+      metubeStatus = 'error';
+    }
+    setTimeout(() => {
+      metubeStatus = 'idle';
+    }, 3000);
+  }
+
+  function cleanTitleForImdb(rawTitle: string): string {
+    return rawTitle
+      .replace(/\((?:OV|OmU|AD|Audiodeskription|Hörfassung|Originalversion)\)/gi, '')
+      .replace(/[«»„“"]/g, '')
+      .replace(/\s+[–-]\s+.*$/, '')
+      .trim();
+  }
+
+  let imdbQuery = $state(cleanTitleForImdb(entry.title));
+
+  function searchImdb(event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const q = imdbQuery.trim();
+    if (!q) return;
+    window.open('https://www.imdb.com/de/find/?q=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+  }
+
+  function searchTmdb(event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const q = imdbQuery.trim();
+    if (!q) return;
+    window.open('https://www.themoviedb.org/search?query=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+  }
+
 </script>
 
 <tr class="result-row" onclick={toggleDetails}>
@@ -49,6 +105,27 @@
                 <div class="text-neutral-900/80 dark:text-neutral-50/90">{entry.topic}</div>
                 <div class="mb-2 text-lg font-bold">{entry.title}</div>
                 <p class="text-neutral-900/80 dark:text-neutral-50/80">{entry.description}</p>
+                <form class="mt-3 flex items-center gap-2 max-w-lg" onsubmit={searchImdb} onclick={(e) => e.stopPropagation()}>
+                  <input
+                    type="text"
+                    bind:value={imdbQuery}
+                    aria-label="Titel für IMDb/TMDB-Suche bearbeiten"
+                    class="flex-1 min-w-0 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2.5 py-1 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  />
+                  <button
+                    type="submit"
+                    class="shrink-0 rounded bg-amber-400 hover:bg-amber-500 text-black font-bold text-xs px-3 py-1.5 cursor-pointer transition-colors"
+                    title="Auf IMDb suchen">
+                    IMDb ↗
+                  </button>
+                  <button
+                    type="button"
+                    onclick={searchTmdb}
+                    class="shrink-0 rounded bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs px-3 py-1.5 cursor-pointer transition-colors"
+                    title="Auf TMDB suchen">
+                    TMDB ↗
+                  </button>
+                </form>
               </div>
               <div class="shrink-0 w-full sm:w-auto border-t sm:border-t-0 sm:border-l border-gray-500/30 pt-4 sm:pt-0 sm:pl-4">
                 <VideoActions {entry} {onPlayVideo} view="drawer" {isDetailsOpen} />
